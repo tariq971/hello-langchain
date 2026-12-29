@@ -9,7 +9,7 @@ from langchain_core.messages import HumanMessage
 from langchain_groq import ChatGroq
 # from langchain_ollama import ChatOllama
 from tavily import TavilyClient
-# from langchain_tavily import TavilySearch
+
 
 
 tavily=TavilyClient()
@@ -26,8 +26,8 @@ def search(query: str) -> str:
         The search result.
     """
     print(f"Searching for: {query}")
-    # return "Tokyo weather is sunny"
-    return tavily.search(query=query)
+    return "Tokyo weather is sunny"
+    # return tavily.search(query=query)
 
 # llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash")
 
@@ -38,8 +38,6 @@ llm = ChatGroq(
 
 # llm=ChatOllama(temperature=0,model="gemma3:270m")
 tools = [search]
-# tools=[TavilySearch()]
-
 agent = create_agent(
     model=llm,
     tools=tools
